@@ -72,6 +72,11 @@
   transition: transform 220ms var(--ease-out);
 }
 
+.nav__link:hover,
+.nav__link:focus-visible {
+  position: relative;
+}
+
 .nav__link:hover::after,
 .nav__link:focus-visible::after {
   transform: scaleX(1);
@@ -79,7 +84,7 @@
 
 .nav__actions {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   gap: 0;
   margin-left: auto;
 }
@@ -91,8 +96,9 @@
   background: var(--red-ink);
   color: var(--cream);
   border-left: var(--border) solid var(--ink);
-  padding-inline: clamp(14px, 1.8vw, 24px);
-  font-size: 0.8rem;
+  padding-inline: clamp(10px, 1.4vw, 16px);
+  padding-block: 6px;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -100,8 +106,14 @@
 }
 
 .nav__cta svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
+}
+
+.nav__cta:hover {
+  background: var(--ink);
+  padding-block: 6px;
+  transform: translateY(-1px);
 }
 
 .nav__cta:hover {
@@ -112,18 +124,19 @@
   display: none;
   align-items: center;
   gap: 10px;
-  padding-inline: 16px;
+  padding-inline: 14px;
   border-left: var(--border) solid var(--ink);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  height: 100%;
 }
 
 .nav__burger-lines {
   display: grid;
   gap: 5px;
-  width: 20px;
+  width: 18px;
 }
 
 .nav__burger-lines i {
@@ -175,6 +188,7 @@
 
 .menu__head {
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   font-size: 0.7rem;
@@ -194,7 +208,7 @@
 
 .menu__links a {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   gap: 12px;
   padding-block: clamp(8px, 1.8vh, 16px);
   font-family: var(--font-display);

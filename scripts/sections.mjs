@@ -18,9 +18,8 @@ mkdirSync('shots', { recursive: true });
 const browser = await chromium.launch({ executablePath: exe });
 const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 0.62 });
 await page.emulateMedia({ reducedMotion: 'reduce' });
-await page.goto('http://localhost:5180/', { waitUntil: 'networkidle' });
+await page.goto(process.env.SHOT_URL ?? 'http://localhost:5180/', { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
-await page.addStyleTag({ content: '.nav{position:absolute!important} .skip-link{display:none!important}' });
 await page.waitForTimeout(300);
 
 const overflow = await page.evaluate(() => ({
