@@ -1,0 +1,197 @@
+.nights {
+  overflow: clip;
+  border-bottom: var(--border) solid var(--ink);
+  padding-top: clamp(52px, 7vw, 96px);
+}
+
+.nights__figure {
+  position: relative;
+  overflow: hidden;
+  border: var(--border) solid var(--paper);
+  background: var(--ink-2);
+  height: clamp(320px, 46vw, 610px);
+}
+
+.nights__figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  transform: scale(1.06);
+}
+
+.nights__figure figcaption {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--ink);
+  color: var(--paper-2);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border: 2px solid var(--paper);
+}
+
+@supports (animation-timeline: view()) {
+  .nights__figure img {
+    animation: night-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  @keyframes night-drift {
+    from {
+      transform: scale(1.14) translateY(-1.4%);
+    }
+    to {
+      transform: scale(1.04) translateY(1.4%);
+    }
+  }
+}
+
+.nights__headline {
+  position: relative;
+  z-index: 2;
+  width: min(760px, 62%);
+  margin: clamp(-96px, -9vw, -48px) 0 0 clamp(0px, 2vw, 30px);
+  background: var(--yellow);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  padding: clamp(18px, 2.4vw, 34px) clamp(18px, 2.6vw, 38px) clamp(20px, 2.6vw, 36px);
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.caption--paper {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+
+.nights__headline h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.nights__headline > p:last-child {
+  margin-top: 14px;
+  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  line-height: 1.5;
+  max-width: 48ch;
+}
+
+/* ---------- programme list ---------- */
+
+.nights__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+  margin-top: clamp(40px, 6vw, 76px);
+}
+
+.nights__item {
+  border-top: var(--border) solid var(--paper);
+  padding-top: 14px;
+}
+
+.nights__time {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.nights__item h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.nights__copy {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--paper-2);
+  max-width: 34ch;
+}
+
+.nights__note {
+  margin-top: clamp(24px, 3vw, 40px);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--paper-2);
+  opacity: 0.65;
+  max-width: 70ch;
+}
+
+/* ---------- tablet / mobile ---------- */
+
+@media (max-width: 860px) {
+  .nights__headline {
+    width: calc(100% - 8px);
+    margin: -46px 0 0;
+    box-shadow: 6px 6px 0 var(--red);
+  }
+
+  .nights__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+  }
+
+  .nights__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .nights__copy {
+    max-width: 44ch;
+  }
+
+  .nights__figure {
+    height: clamp(240px, 58vw, 380px);
+  }
+
+  .nights__figure figcaption {
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.6rem;
+    padding: 4px 6px;
+  }
+}
+
+@media (max-width: 430px) {
+  .nights__figure {
+    height: 220px;
+  }
+
+  .nights__headline {
+    margin-top: -34px;
+  }
+
+  .nights__headline h2 {
+    font-size: clamp(2.2rem, 11vw, 3.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nights__figure img {
+    animation: none;
+    transform: scale(1.04);
+  }
+}

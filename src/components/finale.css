@@ -1,0 +1,175 @@
+.finale {
+  position: relative;
+  background: var(--red);
+  color: var(--cream);
+  overflow: clip;
+  border-top: 4px solid var(--ink);
+  padding-block: clamp(64px, 9vw, 132px) clamp(56px, 8vw, 110px);
+}
+
+.finale__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(11, 10, 13, 0.45) 1.1px, transparent 1.2px);
+  background-size: 8px 8px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.finale__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  align-items: end;
+}
+
+.caption--cream {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.finale__copy {
+  grid-column: 1 / 13;
+}
+
+.finale h2 {
+  margin-top: clamp(18px, 2.4vw, 30px);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.3rem, 10.6vw, 8.4rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.finale__panel {
+  grid-column: 8 / 13;
+  margin-top: clamp(18px, 2.6vw, 38px);
+  background: var(--cream);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  padding: clamp(18px, 2.2vw, 30px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+.finale__lede {
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+.finale__actions {
+  margin-top: 20px;
+}
+
+.finale__ghost {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.finale__ghost:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.finale__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px solid rgba(11, 10, 13, 0.3);
+}
+
+.finale__tags span {
+  border: 2px solid var(--ink);
+  padding: 3px 7px 2px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.finale__seal {
+  position: absolute;
+  z-index: 0;
+  right: auto;
+  bottom: clamp(-90px, -6vw, -40px);
+  left: clamp(-80px, -5vw, -20px);
+  width: clamp(220px, 24vw, 360px);
+  height: auto;
+  color: var(--ink);
+  opacity: 0.16;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.finale__seal-ring {
+  fill: currentColor;
+  font-family: var(--font-text);
+  font-size: 9.4px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.finale__seal-year {
+  fill: currentColor;
+  font-family: var(--font-display);
+  font-size: 34px;
+  letter-spacing: 1px;
+}
+
+.finale__seal-sub {
+  fill: currentColor;
+  font-family: var(--font-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+}
+
+/* ---------- tablet / mobile ---------- */
+
+@media (max-width: 1080px) {
+  .finale__copy {
+    grid-column: 1 / 13;
+  }
+
+  .finale__panel {
+    grid-column: 7 / 13;
+  }
+}
+
+@media (max-width: 860px) {
+  .finale__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .finale__copy,
+  .finale__panel {
+    grid-column: 1;
+  }
+
+  .finale h2 {
+    font-size: clamp(2.3rem, 10.6vw, 6rem);
+    line-height: 0.84;
+  }
+
+  .finale__panel {
+    box-shadow: 7px 7px 0 var(--ink);
+  }
+
+  .finale__seal {
+    top: auto;
+    right: -70px;
+    bottom: -40px;
+    left: auto;
+    width: 180px;
+  }
+}
