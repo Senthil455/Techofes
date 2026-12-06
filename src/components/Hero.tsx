@@ -31,6 +31,36 @@ export function Hero() {
 
       const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // GSAP owns the hero transforms (the scroll depth below animates the same
+      // elements), so the entrance lives here rather than in a CSS keyframe:
+      // a CSS animation's frozen start frame would be baked into the inline
+      // transform and pushed back on every scroll return.
+      if (!reduced) {
+        gsap.from(masthead.querySelector('.hero__wordmark') ?? '.hero__wordmark', {
+          // Rises into place from below: starting above would drag the wordmark
+          // across the dateline while it is still semi-transparent.
+          y: (_index: number, target: Element) =>
+            0.16 * parseFloat(getComputedStyle(target).fontSize),
+          scaleY: 0.94,
+          autoAlpha: 0,
+          filter: 'blur(3px)',
+          duration: 0.76,
+          ease: 'expo.out',
+          clearProps: 'filter',
+        });
+
+        gsap.from(section.querySelector('.hero__cover') ?? '.hero__cover', {
+          y: 26,
+          rotateY: -9,
+          rotation: 1.6,
+          autoAlpha: 0,
+          duration: 0.9,
+          delay: 0.1,
+          ease: 'expo.out',
+        });
+      }
+
       if (!fine || reduced) return;
 
       const rotateX = gsap.quickTo(tilt, 'rotationX', { duration: 0.75, ease: 'power3.out' });

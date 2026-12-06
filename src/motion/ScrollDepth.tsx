@@ -21,18 +21,24 @@ export function ScrollDepth() {
         },
       });
 
-      gsap.to('.hero__cover', {
-        y: 54,
-        rotateX: -4,
-        transformPerspective: 1400,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 0.6,
+      // Translate only: the cover keeps a CSS perspective for its stacked
+      // plates, and a rotation baked into its own transform made the children
+      // project into a smear when the scrub re-rendered on the way back up.
+      gsap.fromTo(
+        '.hero__cover',
+        { yPercent: 0 },
+        {
+          yPercent: 9,
+          ease: 'none',
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
         },
-      });
+      );
 
       gsap.utils.toArray<HTMLElement>('.parallax-img').forEach((image) => {
         const scope = image.closest<HTMLElement>('[data-parallax-scope]') ?? image.parentElement;

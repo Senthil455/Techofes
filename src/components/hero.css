@@ -71,23 +71,6 @@
   text-shadow:
     0.05em 0.05em 0 var(--red),
     -0.028em -0.022em 0 rgba(35, 56, 196, 0.85);
-  animation: masthead-stamp 760ms var(--ease-out) backwards;
-}
-
-@keyframes masthead-stamp {
-  0% {
-    opacity: 0;
-    transform: translateY(-0.18em) scaleY(1.16);
-    filter: blur(3px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
-  }
-  100% {
-    transform: none;
-    filter: none;
-  }
 }
 
 /* ---------- body grid ---------- */
@@ -149,20 +132,12 @@
   margin-top: clamp(-92px, -5.2vw, -30px);
   perspective: 1200px;
   transform-style: preserve-3d;
-  animation: cover-in 900ms 120ms var(--ease-out) backwards;
 }
 
 .hero__cover-tilt {
   position: relative;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
-}
-
-@keyframes cover-in {
-  from {
-    opacity: 0;
-    transform: translateY(26px) rotateY(-9deg) rotate(1.6deg);
-  }
 }
 
 .hero__cover-back {
