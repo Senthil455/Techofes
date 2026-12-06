@@ -127,10 +127,9 @@ export function Hero() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (reduced) {
-      setShownId(activeId);
-      return;
-    }
+    // Reduced motion: no curtain, so the swap is immediate — done in the click
+    // handler instead of this effect to avoid cascading a render here.
+    if (reduced) return;
 
     let frame = 0;
     let done = false;
@@ -300,8 +299,13 @@ export function Hero() {
                     // and forward turns alike get the wipe.
                     setTurnKey((k) => k + 1);
                     setActiveId(chapter.id);
+
+                    // Reduced motion: no curtain, so the slide swaps at once.
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                      setShownId(chapter.id);
+                    }
                   }}
-                >
+                  >
                   <span
                     className="hero__chapter-bar"
                     aria-hidden="true"
