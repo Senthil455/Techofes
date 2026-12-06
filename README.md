@@ -58,7 +58,6 @@ src/
     Gallery.tsx / gallery.css      panel collage + lightbox
     Finale.tsx / finale.css        closing chapter
     Footer.tsx / footer.css        designed close with masthead bleed
-    MotionTrack.tsx / motion-track.css  fixed reading track + page progress
   data/site.ts                     all copy: chapters, events, nights, guardians, gallery
   motion/                          GSAP setup, scroll depth, pointer tilt
   index.css                        tokens, reset, typography, buttons, reveal, a11y
@@ -103,8 +102,6 @@ Motion is a second layer over the still page, built with GSAP 3, ScrollTrigger a
   printer's curtain across the panel. The inactive covers stay mounted, so there is no reload flash.
 - **Scroll depth.** The cover lifts and tilts as the hero leaves, section illustrations drift inside
   their frames, and the closing masthead slides along the footer.
-- **Reading track.** A fixed filmstrip on desktop gives six section jumps, a live red progress fill
-  and the current stop. Below 1280px it becomes a 3px progress line at the top of the page.
 - **Panel tilt.** Guardian covers and gallery panels tilt toward the pointer (8° and 5.2° maximum).
 - **Reveals.** The existing IntersectionObserver now lifts sections in from a shallow 3.2° instead
   of a flat fade, with the same stagger.
