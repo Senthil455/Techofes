@@ -125,9 +125,13 @@ current edition's dates and schedule, and add verified social links.
 
 - `npm run build` passes (TypeScript + Vite)
 - Browser checks in Chrome 143 via Playwright at all target widths; no console errors, no horizontal
-  overflow (except intentional, clipped rail/swatch offsets)
+  page overflow (intentional clipped plate offsets are contained by their panels)
 - Interactions verified: chapter switching, mobile menu (Escape + focus return), event dialog,
   gallery lightbox
+- axe-core WCAG 2.1 A/AA scan: **0 violations** at 1440 and 390
+- design-taste inspector: structural, overflow and contrast checks resolved. Remaining flags are the
+  deliberate comic-print devices — halftone dot screens, hard offset plates, masthead registration,
+  narrative caption boxes — documented in [docs/SKILL-RESEARCH.md](docs/SKILL-RESEARCH.md)
 - Screenshots archived in [docs/screenshots](docs/screenshots)
 
 ## Docs
