@@ -9,6 +9,9 @@ import { Guardians } from './components/Guardians';
 import { Gallery } from './components/Gallery';
 import { Finale } from './components/Finale';
 import { Footer } from './components/Footer';
+import { MotionTrack } from './components/MotionTrack';
+import { ScrollDepth } from './motion/ScrollDepth';
+import { usePointerTilt } from './motion/usePointerTilt';
 
 function useReveal() {
   useEffect(() => {
@@ -35,6 +38,7 @@ function useReveal() {
 
 export default function App() {
   useReveal();
+  usePointerTilt();
 
   return (
     <>
@@ -42,6 +46,8 @@ export default function App() {
         Skip to content
       </a>
       <Nav />
+      <MotionTrack />
+      <ScrollDepth />
       <main id="main">
         <Hero />
         <Ticker />

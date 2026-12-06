@@ -8,8 +8,9 @@ export function Nights() {
   return (
     <section className="nights section section--ink" id="nights" aria-labelledby="nights-title">
       <div className="frame nights__inner">
-        <figure className="nights__figure reveal">
+        <figure className="nights__figure reveal" data-parallax-scope>
           <img
+            className="parallax-img"
             src="/art/night-concert.webp"
             alt="Comic illustration of a night concert: a huge crowd with raised hands under yellow light beams, seen from behind."
             width="1392"

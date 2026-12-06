@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { chapters } from '../data/site';
+import { gsap, useGSAP } from '../motion/gsap';
 import './hero.css';
 
 function Arrow() {
@@ -10,12 +11,71 @@ function Arrow() {
   );
 }
 
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+
 export function Hero() {
   const [activeId, setActiveId] = useState(chapters[0].id);
   const active = chapters.find((chapter) => chapter.id === activeId) ?? chapters[0];
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
+  const mastheadRef = useRef<HTMLDivElement>(null);
+  const sealRef = useRef<SVGSVGElement>(null);
+
+  useGSAP(
+    () => {
+      const section = sectionRef.current;
+      const tilt = tiltRef.current;
+      const masthead = mastheadRef.current;
+      if (!section || !tilt || !masthead) return;
+
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!fine || reduced) return;
+
+      const rotateX = gsap.quickTo(tilt, 'rotationX', { duration: 0.75, ease: 'power3.out' });
+      const rotateY = gsap.quickTo(tilt, 'rotationY', { duration: 0.75, ease: 'power3.out' });
+      const wordX = gsap.quickTo(masthead, 'x', { duration: 1, ease: 'power3.out' });
+      const wordY = gsap.quickTo(masthead, 'y', { duration: 1, ease: 'power3.out' });
+      const seal = sealRef.current;
+      const sealX = seal ? gsap.quickTo(seal, 'x', { duration: 1.2, ease: 'power3.out' }) : () => {};
+      const sealY = seal ? gsap.quickTo(seal, 'y', { duration: 1.2, ease: 'power3.out' }) : () => {};
+
+      const onMove = (event: PointerEvent) => {
+        const box = section.getBoundingClientRect();
+        const x = clamp((event.clientX - box.left) / box.width - 0.5, -0.5, 0.5);
+        const y = clamp((event.clientY - box.top) / box.height - 0.5, -0.5, 0.5);
+
+        rotateY(x * 9);
+        rotateX(-y * 7);
+        wordX(x * -16);
+        wordY(y * -8);
+        sealX(x * 12);
+        sealY(y * 12);
+      };
+
+      const onLeave = () => {
+        rotateX(0);
+        rotateY(0);
+        wordX(0);
+        wordY(0);
+        sealX(0);
+        sealY(0);
+      };
+
+      section.addEventListener('pointermove', onMove);
+      section.addEventListener('pointerleave', onLeave);
+
+      return () => {
+        section.removeEventListener('pointermove', onMove);
+        section.removeEventListener('pointerleave', onLeave);
+      };
+    },
+    { scope: sectionRef },
+  );
+
   return (
-    <section className="hero grain" id="top" aria-labelledby="hero-title">
+    <section className="hero grain" id="top" aria-labelledby="hero-title" ref={sectionRef}>
       <div className="hero__inner">
         <p className="hero__dateline">
           <span>
@@ -25,9 +85,11 @@ export function Hero() {
           <span>Est. 1948</span>
         </p>
 
-        <h1 className="hero__wordmark" id="hero-title">
-          Techofes
-        </h1>
+        <div className="hero__masthead" ref={mastheadRef}>
+          <h1 className="hero__wordmark" id="hero-title">
+            Techofes
+          </h1>
+        </div>
 
         <div className="hero__body">
           <div className="hero__copy">
@@ -51,48 +113,61 @@ export function Hero() {
           </div>
 
           <figure className="hero__cover">
-            <span className="hero__cover-back hero__cover-back--yellow" aria-hidden="true" />
-            <span className="hero__cover-back hero__cover-back--red" aria-hidden="true" />
+            <div className="hero__cover-tilt" ref={tiltRef}>
+              <span className="hero__cover-back hero__cover-back--yellow" aria-hidden="true" />
+              <span className="hero__cover-back hero__cover-back--red" aria-hidden="true" />
 
-            <div className="hero__art">
-              {chapters.map((chapter, index) => (
-                <img
-                  key={chapter.id}
-                  className={`hero__image${chapter.id === active.id ? ' is-active' : ''}`}
-                  src={chapter.art}
-                  alt={chapter.alt}
-                  width="880"
-                  height="1184"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  fetchPriority={index === 0 ? 'high' : 'auto'}
-                  aria-hidden={chapter.id !== active.id}
-                />
-              ))}
-              <span className="hero__screen" aria-hidden="true" />
-              <span className="hero__stamp" aria-hidden="true">
-                Festival
-                <br />
-                special
-              </span>
+              <div className="hero__art">
+                {chapters.map((chapter, index) => (
+                  <img
+                    key={chapter.id}
+                    className={`hero__image${chapter.id === active.id ? ' is-active' : ''}`}
+                    src={chapter.art}
+                    alt={chapter.alt}
+                    width="880"
+                    height="1184"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    aria-hidden={chapter.id !== active.id}
+                  />
+                ))}
+                <span className="hero__screen" aria-hidden="true" />
+                <span className="hero__stamp" aria-hidden="true">
+                  Festival
+                  <br />
+                  special
+                </span>
+                <span key={active.id} className="hero__turn" aria-hidden="true" />
+              </div>
+
+              <figcaption
+                className="hero__caption"
+                style={{
+                  background: active.accent,
+                  color: active.id === 'dance' ? 'var(--cream)' : 'var(--ink)',
+                }}
+              >
+                <span className="hero__caption-kicker">
+                  {active.label} · {active.guardian}
+                </span>
+                <strong>{active.value}</strong>
+                <span className="hero__caption-note">{active.caption}</span>
+              </figcaption>
             </div>
-
-            <figcaption
-              className="hero__caption"
-              style={{
-                background: active.accent,
-                color: active.id === 'dance' ? 'var(--cream)' : 'var(--ink)',
-              }}
-            >
-              <span className="hero__caption-kicker">
-                {active.label} · {active.guardian}
-              </span>
-              <strong>{active.value}</strong>
-              <span className="hero__caption-note">{active.caption}</span>
-            </figcaption>
           </figure>
 
-          <svg className="hero__seal" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+          <p className="visually-hidden" aria-live="polite">
+            Cover chapter: {active.label}, {active.guardian}. {active.value}
+          </p>
+
+          <svg
+            className="hero__seal"
+            viewBox="0 0 140 140"
+            aria-hidden="true"
+            focusable="false"
+            ref={sealRef}
+          >
             <defs>
               <path
                 id="seal-ring"
@@ -110,10 +185,6 @@ export function Hero() {
               1948
             </text>
           </svg>
-
-          <p className="visually-hidden" aria-live="polite">
-            Cover chapter: {active.label}, {active.guardian}. {active.value}
-          </p>
 
           <div className="hero__rail">
             <p className="hero__rail-title">This issue</p>

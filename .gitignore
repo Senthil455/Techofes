@@ -26,3 +26,8 @@ dist-ssr
 # Local QA artifacts
 shots/
 .taste-skill/
+
+# Local agent tooling
+.agents/
+.claude/
+skills-lock.json

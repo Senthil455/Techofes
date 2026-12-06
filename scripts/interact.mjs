@@ -2,7 +2,7 @@ import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
 
 const exe = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const url = 'http://localhost:5180/';
+const url = 'http://localhost:5173/';
 mkdirSync('shots', { recursive: true });
 
 const browser = await chromium.launch({ executablePath: exe });

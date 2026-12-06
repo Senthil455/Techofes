@@ -43,6 +43,7 @@ export function Gallery() {
               <button
                 type="button"
                 className="gallery__item"
+                data-tilt="2.6"
                 aria-haspopup="dialog"
                 onClick={() => setActiveIndex(index)}
               >

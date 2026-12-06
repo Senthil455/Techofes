@@ -88,6 +88,7 @@
 
 .gallery__item {
   position: relative;
+  transform-style: preserve-3d;
   display: block;
   width: 100%;
   height: 100%;

@@ -31,8 +31,9 @@ export function Story() {
 
         <div className="story__spread">
           <figure className="story__figure reveal" style={delay(60)}>
-            <div className="story__art">
+            <div className="story__art" data-parallax-scope>
               <img
+                className="parallax-img"
                 src="/art/campus.webp"
                 alt="Comic illustration of CEG's red-brick main building and clock tower, with students arriving across the forecourt."
                 width="1184"

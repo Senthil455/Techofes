@@ -72,6 +72,7 @@
 
 .guardian__cover {
   position: relative;
+  transform-style: preserve-3d;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border: var(--border) solid var(--ink);

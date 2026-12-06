@@ -28,28 +28,30 @@ export function Guardians() {
         <ul className="guardians__grid">
           {guardians.map((guardian, index) => (
             <li
-              className="guardian reveal"
+              className="guardian"
               key={guardian.name}
-              style={{ ...delay(index * 70), '--tone': guardian.tone } as CSSProperties}
+              style={{ '--tone': guardian.tone } as CSSProperties}
             >
-              <div className="guardian__cover">
-                <img
-                  src={guardian.art}
-                  alt={guardian.alt}
-                  width="880"
-                  height="1184"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="guardian__grain" aria-hidden="true" />
-                <span className="guardian__issue" aria-hidden="true">
-                  {guardian.domain}
-                </span>
-              </div>
-              <div className="guardian__plate">
-                <p className="guardian__domain">{guardian.domain}</p>
-                <h3>{guardian.name}</h3>
-                <p className="guardian__bio">{guardian.bio}</p>
+              <div className="guardian__inner reveal" style={delay(index * 70)}>
+                <div className="guardian__cover" data-tilt="4">
+                  <img
+                    src={guardian.art}
+                    alt={guardian.alt}
+                    width="880"
+                    height="1184"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="guardian__grain" aria-hidden="true" />
+                  <span className="guardian__issue" aria-hidden="true">
+                    {guardian.domain}
+                  </span>
+                </div>
+                <div className="guardian__plate">
+                  <p className="guardian__domain">{guardian.domain}</p>
+                  <h3>{guardian.name}</h3>
+                  <p className="guardian__bio">{guardian.bio}</p>
+                </div>
               </div>
             </li>
           ))}

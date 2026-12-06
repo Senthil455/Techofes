@@ -27,8 +27,9 @@ Techofes website and carries no official schedule, ticket links or claims of par
 - React 19 + TypeScript + Vite
 - Hand-written CSS architecture: design tokens in `src/index.css`, one stylesheet per section
 - Anton + Archivo, self-hosted through Fontsource
-- No animation library. CSS transitions/keyframes, IntersectionObserver reveals, reduced-motion
-  support, and native `<dialog>` for the event and gallery overlays
+- GSAP 3 with ScrollTrigger and `@gsap/react` for the motion layer; CSS transitions/keyframes,
+  IntersectionObserver reveals, reduced-motion support, and native `<dialog>` for the event and
+  gallery overlays
 - Local WebP artwork; no runtime image CDN
 
 ## Run it
@@ -57,9 +58,11 @@ src/
     Gallery.tsx / gallery.css      panel collage + lightbox
     Finale.tsx / finale.css        closing chapter
     Footer.tsx / footer.css        designed close with masthead bleed
+    MotionTrack.tsx / motion-track.css  fixed reading track + page progress
   data/site.ts                     all copy: chapters, events, nights, guardians, gallery
+  motion/                          GSAP setup, scroll depth, pointer tilt
   index.css                        tokens, reset, typography, buttons, reveal, a11y
-  App.tsx                          page composition + one reveal observer
+  App.tsx                          page composition + reveal observer + motion seams
 public/art/                        ten generated WebP illustrations
 docs/                              research, references, credits, screenshots
 scripts/                           Playwright-based screenshot / interaction QA
@@ -89,13 +92,35 @@ Designed and checked at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920. The 
 distinct compositions: layered cover (desktop), stacked centred cover (tablet/mobile), and a 2×2
 chapter grid on phones. No horizontal page overflow at any width.
 
+## Motion
+
+Motion is a second layer over the still page, built with GSAP 3, ScrollTrigger and `@gsap/react`.
+
+- **Cover depth.** The hero cover sits in a 1200px perspective field. Back plates, artwork, stamp
+  and caption occupy separate `translateZ` planes. On fine pointers the stack tilts toward the
+  cursor while the masthead and printer's seal drift by a few pixels.
+- **Chapter turn.** Switching a chapter rotates the incoming artwork in 3D and sweeps a yellow
+  printer's curtain across the panel. The inactive covers stay mounted, so there is no reload flash.
+- **Scroll depth.** The cover lifts and tilts as the hero leaves, section illustrations drift inside
+  their frames, and the closing masthead slides along the footer.
+- **Reading track.** A fixed filmstrip on desktop gives six section jumps, a live red progress fill
+  and the current stop. Below 1280px it becomes a 3px progress line at the top of the page.
+- **Panel tilt.** Guardian covers and gallery panels tilt toward the pointer (8° and 5.2° maximum).
+- **Reveals.** The existing IntersectionObserver now lifts sections in from a shallow 3.2° instead
+  of a flat fade, with the same stagger.
+
+Pointer depth is gated to `(hover: hover) and (pointer: fine)`. Under
+`prefers-reduced-motion: reduce`, tilt, scroll-linked depth and the chapter wipe are off and the
+page is fully static. GSAP contexts are scoped and reverted on cleanup.
+
 ## Accessibility
 
 - Semantic landmarks, one `h1`, ordered headings, skip link
 - Keyboard-operable chapter rail, menu, event panels and lightbox; Escape closes overlays
 - Visible yellow focus ring, `aria-pressed` on chapter controls, `aria-haspopup="dialog"`
 - Native `<dialog>` with labels and autofocus on close
-- `prefers-reduced-motion` removes entrance travel, marquees and scroll-linked motion
+- `prefers-reduced-motion` removes entrance travel, marquees, pointer tilt and scroll-linked depth;
+  every section remains complete and readable without motion
 - Alt text on every illustration; decorative marks are `aria-hidden`
 - Cream-on-red small text is avoided by using the darker `--red-ink` for buttons and small labels
 
@@ -103,7 +128,9 @@ chapter grid on phones. No horizontal page overflow at any width.
 
 - 10 local WebP illustrations, 1.9 MB total; below-the-fold images lazy-loaded
 - Self-hosted woff2 fonts, no third-party requests at runtime
-- Transform/opacity motion only, one IntersectionObserver, no scroll listeners
+- Transform/opacity motion only; one IntersectionObserver + one GSAP ScrollTrigger setup, no other
+  scroll handlers
+- Production bundle: ~123 kB JS gzip (~46 kB of it GSAP + ScrollTrigger) and ~10 kB CSS gzip
 - Explicit image dimensions + fixed aspect ratios to prevent layout shift
 
 ## Content and asset notes

@@ -277,14 +277,15 @@ a {
 
 .js-reveal .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  transform: perspective(1000px) translateY(26px) rotateX(3.2deg);
+  transform-origin: 50% 100%;
+  transition: opacity 760ms var(--ease-out), transform 760ms var(--ease-out);
   transition-delay: var(--delay, 0ms);
 }
 
 .js-reveal .reveal.is-in {
   opacity: 1;
-  transform: none;
+  transform: perspective(1000px) translateY(0) rotateX(0deg);
 }
 
 /* ---------- accessibility ---------- */
