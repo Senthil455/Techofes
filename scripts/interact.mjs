@@ -16,9 +16,21 @@ await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(1600);
 await page.screenshot({ path: 'shots/i-hero.png' });
 
+const before = await page.locator('.hero__chapter.is-active').innerText();
+console.log('start chapter:', before.replace(/\n/g, ' / '));
+await page.waitForTimeout(250);
+await page.screenshot({ path: 'shots/i-hero-before.png' });
 await page.getByRole('button', { name: /dance/i }).first().click();
-await page.waitForTimeout(700);
-await page.screenshot({ path: 'shots/i-hero-dance.png' });
+await page.waitForTimeout(70);
+await page.screenshot({ path: 'shots/i-hero-dance-wipe.png' });
+await page.waitForTimeout(600);
+await page.screenshot({ path: 'shots/i-hero-dance-done.png' });
+
+await page.getByRole('button', { name: /drama/i }).first().click();
+await page.waitForTimeout(70);
+await page.screenshot({ path: 'shots/i-hero-drama-wipe.png' });
+await page.waitForTimeout(600);
+await page.screenshot({ path: 'shots/i-hero-drama-done.png' });
 
 const pressed = await page.locator('.hero__chapter[aria-pressed="true"]').innerText();
 console.log('active chapter:', pressed.replace(/\n/g, ' / '));

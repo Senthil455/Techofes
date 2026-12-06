@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { chapters } from '../data/site';
 import { gsap, useGSAP } from '../motion/gsap';
 import './hero.css';
@@ -16,6 +16,8 @@ const clamp = (value: number, min: number, max: number) => Math.min(Math.max(val
 export function Hero() {
   const [activeId, setActiveId] = useState(chapters[0].id);
   const active = chapters.find((chapter) => chapter.id === activeId) ?? chapters[0];
+  const turnRef = useRef<HTMLSpanElement>(null);
+  const [turnKey, setTurnKey] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -104,6 +106,25 @@ export function Hero() {
     { scope: sectionRef },
   );
 
+  // Yellow clip-path curtain, driven by a CSS transition on `clip-path` so
+  // it is unaffected by the useGSAP scope. Each turn commit bumps turnKey,
+  // which re-runs this effect: the curtain class is added (transition opens
+  // the wipe), then removed on transitionEnd so the next turn can run again.
+  useEffect(() => {
+    const turn = turnRef.current;
+    if (!turn || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    turn.classList.add('hero__turn--wipe');
+    turn.addEventListener('animationend', onClean, { once: true });
+    return () => {
+      turn.removeEventListener('animationend', onClean);
+    };
+
+    function onClean() {
+      turnRef.current?.classList.remove('hero__turn--wipe');
+    }
+  }, [turnKey]);
+
   return (
     <section className="hero grain" id="top" aria-labelledby="hero-title" ref={sectionRef}>
       <div className="hero__inner">
@@ -168,7 +189,11 @@ export function Hero() {
                   <br />
                   special
                 </span>
-                <span key={active.id} className="hero__turn" aria-hidden="true" />
+                <span
+                  ref={turnRef}
+                  className="hero__turn"
+                  aria-hidden="true"
+                />
               </div>
 
               <figcaption
@@ -220,12 +245,23 @@ export function Hero() {
             <p className="hero__rail-title">This issue</p>
             <div className="hero__chapters" role="group" aria-label="Choose a chapter of the cover">
               {chapters.map((chapter) => (
-                <button
+                                  <button
                   key={chapter.id}
                   type="button"
                   className={`hero__chapter${chapter.id === active.id ? ' is-active' : ''}`}
                   aria-pressed={chapter.id === active.id}
-                  onClick={() => setActiveId(chapter.id)}
+                  onClick={() => {
+                    if (active.id === chapter.id) return;
+                    const next = chapters.find((c) => c.id === chapter.id);
+                    if (next == null) return;
+
+                    // Any real departure from the current chapter triggers the
+                    // yellow clip-path curtain. The gating is "it's a different
+                    // chapter", not a fixed list of destination ids, so reverse
+                    // and forward turns alike get the wipe.
+                    setTurnKey((k) => k + 1);
+                    setActiveId(chapter.id);
+                  }}
                 >
                   <span className="hero__chapter-bar" aria-hidden="true" style={{ background: chapter.accent }} />
                   <span className="hero__chapter-label">{chapter.label}</span>
