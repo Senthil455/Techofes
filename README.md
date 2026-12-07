@@ -59,7 +59,7 @@ src/
     Finale.tsx / finale.css        closing chapter
     Footer.tsx / footer.css        designed close with masthead bleed
   data/site.ts                     all copy: chapters, events, nights, guardians, gallery
-  motion/                          GSAP setup, scroll depth, pointer tilt
+  motion/                          GSAP setup, scroll depth, the story page drift, pointer tilt
   index.css                        tokens, reset, typography, buttons, reveal, a11y
   App.tsx                          page composition + reveal observer + motion seams
 public/art/                        ten generated WebP illustrations
@@ -102,11 +102,16 @@ Motion is a second layer over the still page, built with GSAP 3, ScrollTrigger a
   printer's curtain across the panel. The inactive covers stay mounted, so there is no reload flash.
 - **Scroll depth.** The cover lifts and tilts as the hero leaves, section illustrations drift inside
   their frames, and the closing masthead slides along the footer.
+- **The story page.** The origin spread is drawn as one comic page: as the reader scrolls through it,
+  the artwork panel drifts a few pixels inside its frame and settles at the far edge, so the page
+  feels printed on a sheet that is moving slightly under the eye. The range runs from the top of the spread leaving
+  the viewport to its bottom arriving, so the drift lands on a beat rather than a twitch.
 - **Panel tilt.** Guardian covers and gallery panels tilt toward the pointer (8° and 5.2° maximum).
 - **Reveals.** The existing IntersectionObserver now lifts sections in from a shallow 3.2° instead
   of a flat fade, with the same stagger.
 
-Pointer depth is gated to `(hover: hover) and (pointer: fine)`. Under
+Pointer depth is gated to `(hover: hover) and (pointer: fine)`. The story-page drift additionally
+needs `prefers-reduced-motion: no-preference`. Under
 `prefers-reduced-motion: reduce`, tilt, scroll-linked depth and the chapter wipe are off and the
 page is fully static. GSAP contexts are scoped and reverted on cleanup.
 

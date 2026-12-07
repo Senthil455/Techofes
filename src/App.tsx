@@ -10,6 +10,7 @@ import { Gallery } from './components/Gallery';
 import { Finale } from './components/Finale';
 import { Footer } from './components/Footer';
 import { ScrollDepth } from './motion/ScrollDepth';
+import { ComicScroll } from './motion/comic-scroll';
 import { usePointerTilt } from './motion/usePointerTilt';
 
 function useReveal() {
@@ -46,6 +47,7 @@ export default function App() {
       </a>
       <Nav />
       <ScrollDepth />
+      <ComicScroll />
       <main id="main">
         <Hero />
         <Ticker />

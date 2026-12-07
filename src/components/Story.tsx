@@ -29,7 +29,7 @@ export function Story() {
           </div>
         </header>
 
-        <div className="story__spread">
+        <div className="story__spread" data-panel="spread">
           <figure className="story__figure reveal" style={delay(60)}>
             <div className="story__art" data-parallax-scope>
               <img
